@@ -9,10 +9,20 @@ RUN apt-get update \
        unzip xz-utils \
        openssh-client \
        python3 \
+       build-essential \
   && rm -rf /var/lib/apt/lists/*
 # No --ignore-scripts here (unlike Dockerfile.pi): it also drops the
 # platform-native optional dep, and `claude` then refuses to start
 RUN npm install -g @anthropic-ai/claude-code
+
+# Rust via rustup so `rustup toolchain`/`component` work later; build-essential
+# above supplies the linker cargo shells out to
+ENV RUSTUP_HOME=/usr/local/rustup \
+    CARGO_HOME=/usr/local/cargo \
+    PATH=/usr/local/cargo/bin:$PATH
+RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
+  | sh -s -- -y --no-modify-path --profile default --default-toolchain stable \
+  && chmod -R a+w $RUSTUP_HOME $CARGO_HOME
 
 # Puts .claude.json + credentials + history under one dir, so a single volume persists them
 ENV CLAUDE_CONFIG_DIR=/root/.claude

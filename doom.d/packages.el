@@ -58,3 +58,9 @@
   :recipe (:local-repo "local" :files ("sudo.el")))
 (package! rbs-mode)
 (package! eca :recipe (:host github :repo "editor-code-assistant/eca-emacs" :files ("*.el")))
+(package! gleam-ts-mode
+  :recipe (:host github
+           :repo "gleam-lang/gleam-mode"
+           :branch "main"
+
+           :files ("gleam-ts-*.el")))

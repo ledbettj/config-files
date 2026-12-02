@@ -2,7 +2,7 @@
   cleanup = "!git-cleanup"
   amend = commit --amend
   fixup = commit --amend --no-edit
-
+  refresh = "!git-pull --autostash && git cleanup"
 [push]
   autoSetupRemote = true
 

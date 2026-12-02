@@ -173,6 +173,9 @@
   :config (claude-code-mode)
   :bind-keymap ("C-c z" . claude-code-command-map))
 
+(after! project
+  (setq project-vc-extra-root-markers '(".projectile")))
+
 (use-package! eglot
   :config
   (add-to-list 'eglot-ignored-server-capabilities :inlayHintProvider))
@@ -195,3 +198,14 @@
   (interactive)
   (ediff-files (concat doom-user-dir "init.el")
                (concat doom-emacs-dir "static/init.example.el")))
+
+
+(use-package! gleam-ts-mode
+  :mode "\\.gleam\\'"
+  :hook (gleam-ts-mode . lsp!)
+  :config
+  (unless (treesit-language-available-p 'gleam)
+    (gleam-ts-install-grammar))
+
+  (after! eglot
+    (add-to-list 'eglot-server-programs '(gleam-ts-mode "gleam" "lsp"))))
